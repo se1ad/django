@@ -1,5 +1,5 @@
 from django import forms
-from .models import Post
+from .models import Comment, Post
 
 
 class PostForm(forms.ModelForm):
@@ -15,3 +15,11 @@ class PostForm(forms.ModelForm):
         help_texts = {
             "is_published": "Включите флажок, чтобы пост появился в общем списке.",
         }
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ("text",)
+        labels = {"text": "Ваш комментарий"}
+        widgets = {"text": forms.Textarea(attrs={"class": "form-control", "rows": 3, "placeholder": "Напишите комментарий..."})}

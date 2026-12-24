@@ -6,6 +6,7 @@
   <article>
     <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
     <p>{{ post.summary|default:post.body|truncatechars:160 }}</p>
+    <small>Комментариев — {{ post.comments.count }}</small>
   </article>
 {% empty %}<p>Пока нет публикаций.</p>{% endfor %}
 {% endblock %}

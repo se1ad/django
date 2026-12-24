@@ -36,3 +36,14 @@ class PostTests(TestCase):
         self.assertEqual(self.client.get(post.get_delete_url()).status_code, 200)
         self.client.post(post.get_delete_url())
         self.assertFalse(Post.objects.exists())
+
+
+    def test_add_comment(self):
+        from django.contrib.auth import get_user_model
+        from .models import Post
+        user = get_user_model().objects.create_user("reader")
+        post = Post.objects.create(title="SQL", body="Текст", is_published=True)
+        self.client.force_login(user)
+        self.client.post(post.get_absolute_url(), {"text": "Вопрос"})
+        self.assertEqual(post.comments.get().author, user)
+        self.assertContains(self.client.get(post.get_absolute_url()), "Вопрос")
