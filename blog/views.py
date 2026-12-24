@@ -1,3 +1,5 @@
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
@@ -52,7 +54,7 @@ def post_detail(request, pk):
     comments = post.comments.select_related("author")
     if request.method == "POST":
         if not request.user.is_authenticated:
-            login_url = reverse("admin:login")
+            login_url = reverse("login")
             return redirect(f"{login_url}?{urlencode({'next': request.path})}")
         form = CommentForm(request.POST)
         if form.is_valid():
@@ -104,3 +106,14 @@ def post_delete(request, pk):
         post.delete()
         return redirect("blog:post_list")
     return render(request, "blog/post_confirm_delete.html", {"post": post})
+
+
+def signup(request):
+    if request.user.is_authenticated:
+        return redirect("blog:post_list")
+    form = UserCreationForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect("blog:post_list")
+    return render(request, "registration/signup.html", {"form": form})

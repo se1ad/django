@@ -56,3 +56,14 @@ class PostTests(TestCase):
         response = self.client.get("/blog/", {"q": "Django", "page": 2})
         self.assertEqual(len(response.context["page_obj"]), 1)
         self.assertContains(response, "q=Django")
+
+
+    def test_only_author_can_edit(self):
+        from django.contrib.auth import get_user_model
+        from .models import Post
+        user = get_user_model().objects.create_user("reader")
+        post = Post.objects.create(title="Статья", body="Текст", is_published=True)
+        self.assertIn("/accounts/login/", self.client.get(post.get_edit_url()).url)
+        self.client.force_login(user)
+        self.assertEqual(self.client.post(post.get_delete_url()).status_code, 403)
+        self.assertEqual(self.client.get(post.get_edit_url()).status_code, 403)
