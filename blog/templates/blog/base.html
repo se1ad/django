@@ -5,11 +5,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Конспект{% endblock %}</title>
+  {% block seo %}{% endblock %}
+  <link href="{% static 'vendor/bootstrap.min.css' %}" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
-{% include 'blog/_nav.html' %}
-<main>{% block content %}{% endblock %}</main>
-<footer>Амелякин Михаил Иванович · ДЭ 23-24 · 3-й курс · Фуллстек-разработка</footer>
+<header>
+  {% include 'blog/_nav.html' %}
+</header>
+<main class="container py-4">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="container text-center text-muted border-top py-4 mt-4">
+  <small>Амелякин Михаил Иванович · ДЭ 23-24 · 3-й курс · Фуллстек-разработка</small>
+</footer>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
 </body>
 </html>

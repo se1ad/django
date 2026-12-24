@@ -1,9 +1,49 @@
 {% extends 'blog/base.html' %}
-{% block title %}Конспект · Главная{% endblock %}
+{% block title %}Конспект · Заметки о Django{% endblock %}
 {% block content %}
-<h1>Конспект</h1>
-<h2>Цели курса</h2>
-<ol>
-  {% for goal in goals %}<li>{{ goal }}</li>{% endfor %}
-</ol>
+<section class="hero row g-0 align-items-center mb-5">
+  <div class="col-lg-7">
+    <p class="eyebrow">Михаил Амелякин &nbsp; / &nbsp; ДЭ 23-24</p>
+    <h1>Заметки о Django</h1>
+    <p class="intro">Как устроен блог на Python — от первого запроса до поиска, комментариев и личного кабинета.</p>
+    <a class="btn btn-primary px-4 py-2" href="{% url 'blog:post_list' %}">Все публикации &nbsp; →</a>
+  </div>
+  <div class="col-lg-5 d-none d-lg-block">
+    <div class="sample">
+      <div class="file">blog/views.py</div>
+      <pre><b>def</b> <em>home</em>(request):
+    posts = Post.objects.filter(
+        is_published=<b>True</b>
+    )[:<b>3</b>]
+    <b>return</b> render(request, <i>"blog/home.html"</i>,
+                  {<i>"latest_posts"</i>: posts})</pre>
+    </div>
+  </div>
+</section>
+<div class="row gy-4 gx-lg-5">
+  <section class="col-lg-8">
+    <h2>Последние публикации</h2>
+    {% for post in latest_posts %}
+      <article class="entry">
+        <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'d.m.Y' }}</time>
+        <div><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.summary|default:post.body|truncatechars:125 }}</p></div>
+      </article>
+    {% empty %}
+      <p class="my-4">Здесь появятся первые опубликованные записи.</p>
+    {% endfor %}
+  </section>
+  <aside class="col-lg-4">
+    <div class="syllabus">
+      <h2>Цели курса</h2>
+      <ol>
+        <li>Настроить маршруты Django</li>
+        <li>Собрать страницы из шаблонов</li>
+        <li>Работать с базой через ORM</li>
+        <li>Проверять данные в формах</li>
+        <li>Разграничить права авторов</li>
+      </ol>
+    </div>
+  </aside>
+</div>
 {% endblock %}
