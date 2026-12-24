@@ -16,3 +16,7 @@ class PostTests(TestCase):
         response = self.client.get("/blog/")
         self.assertContains(response, "Первый")
         self.assertNotContains(response, "Скрытый")
+
+
+    def test_missing_post(self):
+        self.assertEqual(self.client.get("/blog/999/").status_code, 404)

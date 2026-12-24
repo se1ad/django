@@ -1,0 +1,8 @@
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }} · Конспект{% endblock %}
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>{{ post.created_at }} · {{ post.author|default:"Редакция" }}</p>
+{{ post.body|linebreaks }}
+<a href="{% url 'blog:post_list' %}">К списку публикаций</a>
+{% endblock %}
