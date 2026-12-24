@@ -47,8 +47,14 @@ def get_visible_post(request, **criteria):
     return post
 
 
-def post_detail(request, pk):
+def legacy_post_detail(request, pk):
     post = get_visible_post(request, pk=pk)
+    return redirect(post.get_absolute_url(), permanent=True)
+
+
+def post_detail(request, year, month, day, slug):
+    post = get_visible_post(request, slug=slug, created_at__year=year,
+                            created_at__month=month, created_at__day=day)
     comments = post.comments.select_related("author")
     if request.method == "POST":
         if not request.user.is_authenticated:
@@ -88,8 +94,9 @@ def _get_editable_post(request, **criteria):
 
 
 @login_required
-def post_edit(request, pk):
-    post = _get_editable_post(request, pk=pk)
+def post_edit(request, year, month, day, slug):
+    post = _get_editable_post(request, slug=slug, created_at__year=year,
+                              created_at__month=month, created_at__day=day)
     form = PostForm(request.POST if request.method == "POST" else None, instance=post)
     if request.method == "POST" and form.is_valid():
         form.save()
@@ -98,8 +105,9 @@ def post_edit(request, pk):
 
 
 @login_required
-def post_delete(request, pk):
-    post = _get_editable_post(request, pk=pk)
+def post_delete(request, year, month, day, slug):
+    post = _get_editable_post(request, slug=slug, created_at__year=year,
+                              created_at__month=month, created_at__day=day)
     if request.method == "POST":
         post.delete()
         return redirect("blog:post_list")

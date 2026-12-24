@@ -145,3 +145,9 @@ DEFAULT_FROM_EMAIL = "Конспект <no-reply@example.com>"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://localhost:8000",
+    "https://127.0.0.1:8000",
+]
