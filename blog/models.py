@@ -30,3 +30,10 @@ class Post(models.Model):
 
     def get_absolute_url(self):
         return reverse("blog:post_detail", args=[self.pk])
+
+
+    def get_edit_url(self):
+        return reverse("blog:post_edit", args=[self.pk])
+
+    def get_delete_url(self):
+        return reverse("blog:post_delete", args=[self.pk])

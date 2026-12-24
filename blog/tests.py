@@ -20,3 +20,19 @@ class PostTests(TestCase):
 
     def test_missing_post(self):
         self.assertEqual(self.client.get("/blog/999/").status_code, 404)
+
+
+    def test_create_edit_delete(self):
+        from django.contrib.auth import get_user_model
+        from .models import Post
+        self.client.force_login(get_user_model().objects.create_user("writer"))
+        data = {"title": "Семинар", "body": "Введение"}
+        self.assertEqual(self.client.post("/blog/create/", data).status_code, 302)
+        post = Post.objects.get()
+        data["title"] = "Новый заголовок"
+        self.client.post(post.get_edit_url(), data)
+        post.refresh_from_db()
+        self.assertEqual(post.title, data["title"])
+        self.assertEqual(self.client.get(post.get_delete_url()).status_code, 200)
+        self.client.post(post.get_delete_url())
+        self.assertFalse(Post.objects.exists())

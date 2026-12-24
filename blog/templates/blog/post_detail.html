@@ -5,4 +5,8 @@
 <p>{{ post.created_at }} · {{ post.author|default:"Редакция" }}</p>
 {{ post.body|linebreaks }}
 <a href="{% url 'blog:post_list' %}">К списку публикаций</a>
+{% if request.user == post.author or request.user.is_superuser %}
+  <a href="{{ post.get_edit_url }}">Править</a>
+  <a href="{{ post.get_delete_url }}">Удалить</a>
+{% endif %}
 {% endblock %}
