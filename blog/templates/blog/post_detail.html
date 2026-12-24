@@ -5,7 +5,7 @@
 <article class="card mb-4"><div class="card-body p-4">
   <h1 class="h2">{{ post.title }}</h1>
   <p class="small text-muted">{{ post.created_at|date:'d.m.Y H:i' }}
-    {% if post.author %} · Автор: {{ post.author.username }}{% endif %}
+    {% if post.author %} · Автор: <a href="{% url 'user_profile' username=post.author.username %}">{{ post.author.username }}</a>{% endif %}
     {% if post.updated_at and post.updated_at != post.created_at %} · Обновлено: {{ post.updated_at|date:'d.m.Y H:i' }}{% endif %}
   </p>
   {% if not post.is_published %}<div class="alert alert-warning">Этот пост пока не опубликован.</div>{% endif %}
@@ -26,7 +26,7 @@
   {% for comment in comments %}
     <div class="border-bottom py-3">
       <div class="d-flex justify-content-between flex-wrap gap-2">
-        <strong>{{ comment.author.username }}</strong>
+        <strong><a href="{% url 'user_profile' username=comment.author.username %}">{{ comment.author.username }}</a></strong>
         <small class="text-muted">{{ comment.created_at|date:'d.m.Y H:i' }}</small>
       </div>
       <div>{{ comment.text|linebreaksbr }}</div>

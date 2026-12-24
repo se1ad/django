@@ -14,7 +14,7 @@
   <div class="col"><article class="card h-100 shadow-sm">
     <div class="card-body">
       <h2 class="h5 card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
-      <p class="small text-muted">{{ post.created_at|date:'d.m.Y H:i' }} · Автор: {% if post.author %}{{ post.author.username }}{% else %}не указан{% endif %}</p>
+      <p class="small text-muted">{{ post.created_at|date:'d.m.Y H:i' }} · Автор: {% if post.author %}<a href="{% url 'user_profile' username=post.author.username %}">{{ post.author.username }}</a>{% else %}не указан{% endif %}</p>
       <p class="card-text">{{ post.summary|default:post.body|truncatechars:180 }}</p>
       <p class="small text-muted mb-0">Комментариев: {{ post.comment_count }}</p>
     </div>
