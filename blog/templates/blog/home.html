@@ -1,0 +1,9 @@
+{% extends 'blog/base.html' %}
+{% block title %}Конспект · Главная{% endblock %}
+{% block content %}
+<h1>Конспект</h1>
+<h2>Цели курса</h2>
+<ol>
+  {% for goal in goals %}<li>{{ goal }}</li>{% endfor %}
+</ol>
+{% endblock %}

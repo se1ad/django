@@ -1,0 +1,12 @@
+{% extends 'blog/base.html' %}
+{% block title %}О проекте · Конспект{% endblock %}
+{% block content %}
+<article class="card"><div class="card-body p-4 p-md-5">
+  <h1>О проекте</h1>
+  <p class="lead">«Конспект» — учебный блог о разработке на Python и Django.</p>
+  <p>Здесь собраны заметки о том, как устроен сайт от первого запроса до сохранения записи в базе данных.</p>
+  <h2 class="h4 mt-4">Практические работы № 3–15</h2>
+  <p>Амелякин Михаил Иванович<br>Группа ДЭ 23-24 · 3-й курс<br>Фуллстек-разработка</p>
+  <a class="btn btn-primary" href="{% url 'blog:post_list' %}">Читать публикации</a>
+</div></article>
+{% endblock %}

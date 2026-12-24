@@ -1,14 +1,14 @@
-from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def home(request):
-    return HttpResponse("<h1>Конспект</h1><p>Цели курса — освоить маршруты, шаблоны, ORM, формы и авторизацию.</p>"
-                        '<a href="/blog/">Блог</a> · <a href="/about/">О проекте</a>')
+    goals = ["Маршруты", "Шаблоны", "Работа с ORM", "Проверка форм", "Авторизация"]
+    return render(request, "blog/home.html", {"goals": goals})
 
 
 def post_list(request):
-    return HttpResponse('<h1>Публикации</h1><a href="/">Главная</a>')
+    return render(request, "blog/post_list.html", {"posts": ["Знакомство с Django", "Шаблоны"]})
 
 
 def about(request):
-    return HttpResponse('<h1>О проекте</h1><p>Амелякин Михаил Иванович · ДЭ 23-24 · 3-й курс · Фуллстек-разработка</p><a href="/">Главная</a>')
+    return render(request, "blog/about.html")

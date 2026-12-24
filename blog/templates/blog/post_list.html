@@ -1,0 +1,6 @@
+{% extends 'blog/base.html' %}
+{% block title %}Публикации · Конспект{% endblock %}
+{% block content %}
+<h1>Публикации</h1>
+{% for post in posts %}<p>{{ post }}</p>{% endfor %}
+{% endblock %}
