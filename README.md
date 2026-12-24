@@ -14,6 +14,7 @@ cd django
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_blog_demo
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
@@ -30,6 +31,7 @@ py -3.12 -m venv .venv
 | 7 | [Страница публикации](docs/reports/pz07.md) | Перейдите по ссылке из ленты. Для отсутствующей записи сервер вернёт 404. В ПЗ № 15 числовой маршрут станет перенаправлением. |
 | 8 | [Формы и операции CRUD](docs/reports/pz08.md) | Откройте подтверждение удаления и вернитесь к записи. Она сохранится до отправки формы методом POST. |
 | 9 | [Комментарии](docs/reports/pz09.md) | Отправьте комментарий и обновите страницу. Браузер повторит GET после перенаправления, поэтому дубликата в базе не будет. |
+| 10 | [Поиск и пагинация](docs/reports/pz10.md) | Введите Django и откройте вторую страницу. В адресе сохранится q=Django, а в выдаче останутся только подходящие записи. |
 
 ## Источник
 

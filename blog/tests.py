@@ -47,3 +47,12 @@ class PostTests(TestCase):
         self.client.post(post.get_absolute_url(), {"text": "Вопрос"})
         self.assertEqual(post.comments.get().author, user)
         self.assertContains(self.client.get(post.get_absolute_url()), "Вопрос")
+
+
+    def test_two_pages_and_filter(self):
+        from .models import Post
+        for i in range(6):
+            Post.objects.create(title=f"Заметка {i}", summary="Django", body="Текст", is_published=True)
+        response = self.client.get("/blog/", {"q": "Django", "page": 2})
+        self.assertEqual(len(response.context["page_obj"]), 1)
+        self.assertContains(response, "q=Django")

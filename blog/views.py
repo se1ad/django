@@ -1,5 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -19,8 +21,22 @@ def about(request):
 
 
 def post_list(request):
-    posts = Post.objects.filter(is_published=True).select_related("author")
-    return render(request, "blog/post_list.html", {"posts": posts})
+    query = request.GET.get("q", "").strip()
+    posts = (Post.objects.filter(is_published=True)
+             .select_related("author")
+             .annotate(comment_count=Count("comments")))
+    if query:
+        posts = posts.filter(Q(title__icontains=query) | Q(body__icontains=query) |
+                             Q(summary__icontains=query))
+    posts = posts.order_by("-created_at", "-pk")
+    paginator = Paginator(posts, 5)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    return render(request, "blog/post_list.html", {
+        "posts": page_obj,
+        "page_obj": page_obj,
+        "query": query,
+        "query_parameter": "&" + urlencode({"q": query}) if query else "",
+    })
 
 
 def get_visible_post(request, **criteria):
